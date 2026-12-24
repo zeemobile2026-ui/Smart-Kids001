@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Khmer OS System";
+  src:
+    local("Khmer OS System"),
+    local("KhmerOSsys"),
+    url("./assets/fonts/KhmerOSSystem.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Khmer OS System";
+  src:
+    local("Khmer OS System"),
+    local("KhmerOSsys"),
+    url("./assets/fonts/KhmerOSSystem.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Khmer";
+  src: url("./assets/fonts/NotoSansKhmer-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Khmer";
+  src: url("./assets/fonts/NotoSansKhmer-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-cream: #FFFBF5;
+  --bg-card: #FFFFFF;
+  --text-ink: #2C241E;
+  --text-muted: #665B52;
+  --accent-coral: #DC5442;
+  --accent-teal: #1D827C;
+  --accent-gold: #CF8314;
+  --accent-sage: #358357;
+  --accent-sky: #3B6FB6;
+  --border-warm: #EDE4D8;
+  --font-khmer: "Khmer OS System", "Noto Sans Khmer", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-khmer);
+  background-color: var(--bg-cream);
+  color: var(--text-ink);
+  overflow-x: hidden;
+}
+
+.font-khmer {
+  font-family: var(--font-khmer);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft tactile shadows for child-friendly single-elevation cards */
+.card-warm {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 2px 10px rgba(44, 36, 30, 0.045);
+}
+
+.card-warm-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-warm-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(44, 36, 30, 0.08);
+}
+
+.card-warm-hover:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Confetti fall animation (compositor-only) */
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--confetti-dx, 24px), 280px, 0) rotate(var(--confetti-rot, 420deg));
+    opacity: 0;
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall var(--confetti-dur, 1.4s) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+/* Gentle bounce-in for celebration card */
+@keyframes celebrate-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-celebrate-pop {
+  animation: celebrate-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Playful child-friendly image transitions and gentle bounce */
+img {
+  border-radius: 12px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05) rotate(1deg);
+  filter: brightness(1.1);
+}
+
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animated-image {
+  animation: bounce-gentle 3s infinite ease-in-out;
+  will-change: transform;
+}
+
+.animated-image:hover {
+  animation-play-state: paused;
+  transform: scale(1.05) rotate(1deg);
+  filter: brightness(1.1);
+}
+
+/* Keep the bounce cleanly framed inside cropped photo cards without showing a bottom gap */
+.photo-card-animated-frame {
+  animation: bounce-gentle 3s infinite ease-in-out;
+  will-change: transform;
+}
+
+.photo-card-animated-frame:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-confetti,
+  .animate-celebrate-pop,
+  .animated-image,
+  .animated-image:hover,
+  .photo-card-animated-frame,
+  img,
+  img:hover,
+  .card-warm-hover,
+  .card-warm-hover:hover,
+  .card-warm-hover:active {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Print stylesheet for completion certificate */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1F1915 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-certificate {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 6px double #CF8314 !important;
+    page-break-inside: avoid;
+  }
+}

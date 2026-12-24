@@ -1,0 +1,8 @@
+{
+  "name": "Remix Happy Khmer Letters (អក្សរខ្មែររីករាយ)",
+  "description": "Learn to recognize, pronounce, read, and write all 33 Khmer consonants from ក to អ through interactive tracing, real photographs, sequential Khmer audio, educational games, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
